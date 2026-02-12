@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="user-list">
+        <h3>online User</h3>
+        <ulid="users"></ul>
+
+    </div>
+    <div id="chat"></div>
+    <form id="message-form">
+        <input type="text" id="nessage-input" placeholder="please enter you chat" required/>
+        <button type="submit">Submit</button>
+
+    </form>
+    <script src="/socket.io/socket.io.js"></script>  
+    <script>
+        const socket=io();
+        const chat=document.getElementById('chat');
+        const userList=document.getElementById('users');
+        const messageForm=document.getElementById('message-form');
+        const messageInput=document.getElementById('message-input');
+
+        const userName=prompt("enter the user name");
+        socket.emit('join',userName);
+        socket.on('userJoined',(user)=>{
+           addMessage(`${user} has joined the chat`);
+        })
+         function addMessage(input){
+                const messageElement=document.createElement('div');
+                messageElement.textContent=input 
+                chat.appendChild(messageElement);
+
+                chat.scrollTop=chat.scrollHeight;
+            }
+
+    </script>
+    
+</body>
+</html>
